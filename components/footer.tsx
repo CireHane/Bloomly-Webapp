@@ -24,9 +24,9 @@ export default function Footer(){
 
                 <div className='col flex flex-col'>
                     <h2 className="mb-2 font-body font-bold text-md text-black">Kategori Pilihan</h2>
-                    <a href=""  className='mb-1 text-body text-primary-950/50 text-sm hover:text-primary-950/90'>Buket Bunga</a>
-                    <a href=""  className='mb-1 text-body text-primary-950/50 text-sm hover:text-primary-950/90'>Buket Uang</a>
-                    <a href=""  className='mb-1 text-body text-primary-950/50 text-sm hover:text-primary-950/90'>Hamper</a>
+                    <a href="/products?category=bunga"  className='mb-1 text-body text-primary-950/50 text-sm hover:text-primary-950/90'>Buket Bunga</a>
+                    <a href="/products?category=uang"  className='mb-1 text-body text-primary-950/50 text-sm hover:text-primary-950/90'>Buket Uang</a>
+                    <a href="/products?category=hamper"  className='mb-1 text-body text-primary-950/50 text-sm hover:text-primary-950/90'>Hamper</a>
                 </div>
 
                 <div className='col flex flex-col'>

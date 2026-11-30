@@ -1,4 +1,4 @@
-'use client'
+'use client';
 
 import NavigationBar from "@/components/navigationBar";
 import Footer from "@/components/footer";
@@ -68,6 +68,14 @@ export default function cart(){
                         <div className="mb-10 p-7 bg-white rounded-3xl">
                             {/* Item 1 */}
                             
+                            {products.length==0 &&
+                                (
+                                    <div className="h-100 flex flex-col items-center justify-center">
+                                        <h1 className="mb-5 font-headline text-3xl tracking-tight text-primary-800 font-bold">Nothing Here</h1>
+                                        <p className="font-body text-xs text-primary-600">Start adding items into your cart</p>
+                                    </div>
+                                )
+                            }
                             {products.map((item)=>(
                                 <div key={item.id} className="flex p-7 justify-between items-center">
                                     <div className="flex gap-5">
@@ -101,8 +109,17 @@ export default function cart(){
                         
                         <div className="px-5 py-6 flex flex-col bg-primary-100 rounded-3xl">
                             <h2 className="mb-3 font-body text-lg tracking-wide text-primary-800 font-bold">Total Pembelanjaan</h2>
-                            <div className="mb-10 ml-5 mr-10">
+                            <div className="flex flex-col mb-10 mx-5 justify-center">
                                 {/* Item total belanja */}
+                                {   products.length==0 &&
+                                    (
+                                     <span className="h-20 flex items-center justify-center">
+                                        <h1 className="font-headline text-xl tracking-tight text-primary-400 font-bold">
+                                            Empty
+                                        </h1>
+                                     </span>   
+                                    )
+                                }
                                 {products.map((item)=>(
                                     <span key={item.id} className="mb-2 flex items-center justify-between">
                                         <p className="font-body text-sm">{item.name} ({item.amount})</p>
@@ -110,9 +127,9 @@ export default function cart(){
                                     </span>
                                 ))}
                             </div>
-                            <a href="#" className="w-full font-body font-medium text-md text-center px-4 py-2 rounded-3xl bg-primary text-tertiary-100 transition-colors hover:bg-primary-700 hover:text-tertiary-200">
+                            <button className="w-full font-body font-medium text-md text-center px-4 py-2 rounded-3xl bg-primary text-tertiary-100 transition-colors hover:bg-primary-700 hover:text-tertiary-200 disabled:bg-primary-900 disabled:text-white" disabled={products.length==0}>
                                 Checkout
-                            </a>
+                            </button>
                         </div>
 
                     </div>

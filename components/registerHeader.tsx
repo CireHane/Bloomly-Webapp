@@ -3,15 +3,19 @@
 export default function LoginHeader(){
     return(
         <header className="fixed top-0 left-0 right-0 w-full z-10 bg-primary-100 drop-shadow-md">
-            <div className="h-20 mx-0 flex items-center justify-around">
-                <a href="#" className='flex items-center justify-center gap-1'>
-                    <span> <img src="/bloomlyLogo.svg" alt="Logo" width="36" height="36" /> </span>
+            <div className="h-20 mx-0 px-25 grid grid-cols-3 flex items-center justify-between">
+                <a href="/home" className='flex col items-center justify-start gap-1'>
+                    <img src="/bloomlyLogo.svg" alt="Logo" width="36" height="36" /> 
                     <span className="font-headline text-primary-700 tracking-tight font-bold text-3xl">Bloomly</span>
                 </a>
-                <h1 className="font-headline text-3xl">Register</h1>
-                <a href="/login" className="px-5 py-2 rounded-xl bg-primary text-tertiary-100 transition-colors hover:bg-primary-900 hover:text-tertiary-200">
+                <span className="flex col justify-center">
+                    <h1 className="font-headline text-3xl">Register</h1>
+                </span>
+                <span className="flex justify-end">
+                    <a href="/login" className="px-5 py-2 rounded-xl bg-primary text-tertiary-100 transition-colors hover:bg-primary-900 hover:text-tertiary-200">
                     Login
-                </a>
+                    </a>
+                </span>
             </div>
         </header>
     )

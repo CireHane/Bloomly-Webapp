@@ -21,6 +21,7 @@ export default function login(){
                     </button>
 
                     <p className="ml-2 mb-1 font-body text-sm text-primary-900/60 font-semibold text-center">Get Someone Special Somthing Special</p>
+                    <p className="ml-2 mb-1 font-body text-sm text-primary-900/60 font-semibold text-center">Belum ada akun? <a href="/register" className="text-primary-900/80 transition-colors hover:text-primary-900">Register</a> sekarang</p>
                 </div>
             </main>
 
