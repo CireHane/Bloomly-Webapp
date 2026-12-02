@@ -2,7 +2,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from routers import cart, products, profile
+from routers import admin, cart, orders, payments, products, profile
 from supadb import db
 
 app = FastAPI(title="Bloomly API")
@@ -19,6 +19,9 @@ app.add_middleware(
 app.include_router(products.router)
 app.include_router(profile.router)
 app.include_router(cart.router)
+app.include_router(orders.router)
+app.include_router(payments.router)
+app.include_router(admin.router)
 
 
 class Login(BaseModel):

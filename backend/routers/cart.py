@@ -31,15 +31,17 @@ def get_cart(user=Depends(get_user)):
 
     items = []
     for entry in cart:
-        product = (
+        found = (
             admin_db.table("products")
             .select("product_id, product_name, product_image, price, stock_qty, status")
             .eq("product_id", entry["product_id"])
-            .single()
             .execute()
             .data
         )
-        items.append({**product, "qty": entry["qty"]})
+        if not found:
+            # product was deleted, leave it out of the cart view
+            continue
+        items.append({**found[0], "qty": entry["qty"]})
 
     return items
 
