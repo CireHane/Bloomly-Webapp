@@ -15,7 +15,7 @@ export default function category(){
 
                     <div className="grid grid-cols-5 grid-rows-2 gap-5">
                         <a href="/products?category=bunga" className="col-span-3 row-span-2 flex flex-col rounded-2xl bg-white group transition hover:scale-102">
-                            <div className="h-100 bg-cover bg-center rounded-t-2xl text-center overflow-hidden" style={{backgroundImage: 'url("https://placehold.co/650x400")'}}>
+                            <div className="h-100 bg-cover bg-center rounded-t-2xl text-center overflow-hidden" style={{backgroundImage: 'url("/home_buket_thumb.jpg")'}}>
                             </div>
                             <div className="flex mx-5 my-6 justify-between items-center">
                                 <div className="flex flex-col justify-center">
@@ -26,7 +26,7 @@ export default function category(){
                         </a>
                         
                         <a href="/products?category=hamper" className="col-span-2 row flex flex-col rounded-2xl bg-white group transition hover:scale-102">
-                            <div className="h-45 bg-cover bg-center rounded-t-2xl text-center overflow-hidden" style={{backgroundImage: 'url("https://placehold.co/650x400")'}}>
+                            <div className="h-45 bg-cover bg-center rounded-t-2xl text-center overflow-hidden" style={{backgroundImage: 'url("/home_hamper_thumb.jpg")'}}>
                             </div>
                             <div className="flex mx-5 my-6 justify-between items-center">
                                 <div className="flex flex-col justify-center">
@@ -37,7 +37,7 @@ export default function category(){
                         </a>
 
                         <a href="/products?category=uang" className="col-span-2 row flex flex-col rounded-2xl bg-white group transition hover:scale-102">
-                            <div className="h-45 bg-cover bg-center rounded-t-2xl text-center overflow-hidden" style={{backgroundImage: 'url("https://placehold.co/650x400")'}}>
+                            <div className="h-45 bg-cover bg-center rounded-t-2xl text-center overflow-hidden" style={{backgroundImage: 'url("/home_money_thumb.jpg")'}}>
                             </div>
                             <div className="flex mx-5 my-6 justify-between items-center">
                                 <div className="flex flex-col justify-center">

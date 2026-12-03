@@ -5,14 +5,31 @@ router = APIRouter()
 
 
 @router.get("/products")
-def list_products(search: str = ""):
+def list_products(search: str = "", limit : int = -1, category: int = -1, sort: int = -1):
     # all products, best selling first, or search by name
-    query = db.table("products").select("*").order("popularity", desc=True)
+    query = db.table("products").select("*")
 
     if search:
         query = query.ilike("product_name", f"%{search}%")
 
-    return query.execute().data
+    if limit > 0:
+        query = query.limit(limit)
+
+    if category >= 0:
+        query = query.eq("category", category)
+
+    if sort == 1:
+        query = query.order("popularity", desc=True)
+    elif sort == 2:
+        query = query.order("price", desc=False)
+    
+
+    data = query.execute().data
+
+    return {
+        "total":len(data),
+        "items":data
+    }
 
 
 @router.get("/products/{product_id}")

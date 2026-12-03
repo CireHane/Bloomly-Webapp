@@ -32,9 +32,9 @@ export default function NavigationBar(){
             </nav>
 
             <div className='flex items-center gap-space-xs'>
-                <a href="/history" className='mx-1 h-10 w-10 grow-0 shrink-0 rounded-full flex items-center justify-center text-primary-600 transition-colors hover:bg-primary-600 hover:text-tertiary-100'>
+                {/* <a href="/history" className='mx-1 h-10 w-10 grow-0 shrink-0 rounded-full flex items-center justify-center text-primary-600 transition-colors hover:bg-primary-600 hover:text-tertiary-100'>
                     <FontAwesomeIcon icon={faClockRotateLeft} />
-                </a>
+                </a> */}
                 <a href="/cart" className='mx-1 h-10 w-10 grow-0 shrink-0 rounded-full flex items-center justify-center text-primary-600 transition-colors hover:bg-primary-600 hover:text-tertiary-100'>
                     <FontAwesomeIcon icon={faCartShopping} />
                 </a>

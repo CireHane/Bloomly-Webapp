@@ -3,7 +3,7 @@
 import NavigationBar from "@/components/navigationBar";
 import Footer from "@/components/footer";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faPhone, faLocationDot, faUserGear, faArrowRightFromBracket } from '@fortawesome/free-solid-svg-icons';
+import { faPhone, faLocationDot, faUserGear, faArrowRightFromBracket, faUserTie } from '@fortawesome/free-solid-svg-icons';
 
 export default function profile(){
     return(
@@ -19,7 +19,7 @@ export default function profile(){
                                 <p className="my-3 font-body font-medium text-xs tracking-wider text-primary-600">MEMBER BLOOMLY</p>
                                 <h1 className="my-1 font-headline font-semibold text-3xl">John Doe</h1>
                                 <p className="font-body font-medium text-3xs text-black/50">John.doe@email.com</p>
-                                <div className="my-5 flex flex-col w-full p-5 bg-primary-200">
+                                <div className="my-5 flex flex-col w-full p-5 bg-primary-200 rounded-lg">
                                     <div className="flex my-2">
                                         <span className="p-3 mr-3 h-11 w-11 grow-0 shrink-0 flex items-center justify-center rounded-full bg-white"><FontAwesomeIcon icon={faPhone} /></span>
                                         <span className="flex flex-col">
@@ -38,7 +38,10 @@ export default function profile(){
                                 <a href="#" className="w-full my-1 font-body font-medium text-md text-center py-3 rounded-full bg-primary-700 text-tertiary-100 transition-colors hover:bg-primary-700 hover:text-tertiary-200">
                                     <FontAwesomeIcon icon={faUserGear} /> Pengaturan Profile
                                 </a>
-                                <a href="#" className="w-full my-1 font-body font-medium text-md text-center py-3 rounded-full bg-red-200 text-red-900 transition-colors hover:bg-red-900 hover:text-red-200">
+                                <a href="/admin" className="w-full my-1 font-body font-medium text-md text-center py-3 rounded-full bg-green-100 text-primary-800 transition-colors hover:bg-green-900 hover:text-primary-100">
+                                    <FontAwesomeIcon icon={faUserTie} /> Panel Admin 
+                                </a>
+                                <a href="/login" className="w-full my-1 font-body font-medium text-md text-center py-3 rounded-full bg-red-200 text-red-900 transition-colors hover:bg-red-900 hover:text-red-200">
                                     <FontAwesomeIcon icon={faArrowRightFromBracket} /> Logout
                                 </a>
                             </div>
@@ -58,7 +61,7 @@ export default function profile(){
                                     </a>
                                 </div>
 
-                                <div className="p-8 my-4 bg-primary-200 flex justify-between items-center">
+                                <div className="p-8 my-4 bg-primary-200 flex justify-between items-center rounded-lg">
                                     <div className="flex flex-col ">
                                         <span className="flex items-center">
                                             <h2 className="mr-4 font-body font-semibold">Rumah</h2>

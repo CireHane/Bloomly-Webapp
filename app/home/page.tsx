@@ -53,7 +53,7 @@ export default function home(){
                         </span>
                     </div>
                 
-                    <div className="hidden md:flex col col-span-0 md:col-span-2 h-auto bg-cover bg-center rounded-r-2xl text-center overflow-hidden" style={{backgroundImage: 'url("https://placehold.co/1000x600")'}}>
+                    <div className="hidden md:flex col col-span-0 md:col-span-2 h-auto bg-cover bg-center rounded-r-2xl text-center overflow-hidden" style={{backgroundImage: 'url("/home_thumb.jpg")'}}>
                     </div>
                 </div>
 
@@ -69,8 +69,8 @@ export default function home(){
 
                     <div className="grid grid-cols-0 md:grid-cols-3 gap-5">
                         {/* Card 1 */}
-                        <a href="#" className="col flex flex-col rounded-2xl bg-white group transition hover:scale-102">
-                            <img className="w-full rounded-t-2xl" src="https://placehold.co/650x400"></img>
+                        <a href="/products?category=bunga" className="col flex flex-col rounded-2xl bg-white group transition hover:scale-102">
+                            <img className="w-full rounded-t-2xl" src="/home_buket_thumb.jpg"></img>
                             <div className="flex mx-5 my-6 justify-between items-center">
                                 <div className="flex flex-col justify-center">
                                     <h2 className="font-body font-bold text-xl text-black">Buket Bunga</h2>
@@ -81,8 +81,8 @@ export default function home(){
                         </a>
 
                         {/* Card 2 */}
-                        <a href="#" className="col flex flex-col rounded-2xl bg-white group transition hover:scale-102">
-                            <img className="w-full rounded-t-2xl" src="https://placehold.co/650x400"></img>
+                        <a href="/products?category=uang" className="col flex flex-col rounded-2xl bg-white group transition hover:scale-102">
+                            <img className="w-full rounded-t-2xl" src="/home_money_thumb.jpg"></img>
                             <div className="flex mx-5 my-6 justify-between items-center">
                                 <div className="flex flex-col justify-center">
                                     <h2 className="font-body font-bold text-xl text-black">Buket Uang</h2>
@@ -93,8 +93,8 @@ export default function home(){
                         </a>
 
                         {/* Card 3 */}
-                        <a href="#" className="col flex flex-col rounded-2xl bg-white group transition hover:scale-102">
-                            <img className="w-full rounded-t-2xl" src="https://placehold.co/650x400"></img>
+                        <a href="/products?category=hamper" className="col flex flex-col rounded-2xl bg-white group transition hover:scale-102">
+                            <img className="w-full rounded-t-2xl" src="/home_hamper_thumb.jpg"></img>
                             <div className="flex mx-5 my-6 justify-between items-center">
                                 <div className="flex flex-col justify-center">
                                     <h2 className="font-body font-bold text-xl text-black">Hampers</h2>

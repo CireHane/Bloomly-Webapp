@@ -4,35 +4,48 @@ import Footer from "@/components/footer";
 import NavigationBar from "@/components/navigationBar";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faStar, faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { getRating, numToRupiah } from "@/lib/utils";
 import { useParams, useSearchParams } from "next/navigation";
 
 
 interface Products{
-    id : number;
-    name : string;
-    image : string;
+    product_id : String;
+    product_name : string;
+    product_image : string;
     price : number;
+    description : string;
+    stock_qty : number;
+    status : string;
+    popularity : number;
     rating : number;
     rating_amount : number;
 }
 
 const fakeProducts : Products[] = [
-    {id : 1, name : "Buquet Buket", image : "https://placehold.co/500", price : 10000, rating : 500, rating_amount : 100 },
-    {id : 2, name : "Buket Mawar", image : "https://placehold.co/500",  price : 150000, rating : 500, rating_amount : 100 },
-    {id : 3, name : "Buket Ribuan", image : "https://placehold.co/500",  price : 200000, rating : 500, rating_amount : 100 },
-    {id : 4, name : "Hamper Snack 1", image : "https://placehold.co/500",  price : 50000, rating : 0, rating_amount : 0 },
-    {id : 5, name : "Hamper Gift 3", image : "https://placehold.co/500",  price : 10000000, rating : 333, rating_amount : 100 },
-    {id : 6, name : "Bucket of Flower", image : "https://placehold.co/500", price : 23333, rating : 426, rating_amount : 100 },
+    {product_id : "1", product_name : "Buquet Buket", product_image : "https://placehold.co/500", price : 10000, description:"1234", stock_qty:12, status:"available", popularity:999,  rating : 500, rating_amount : 100 },
+    {product_id : "2", product_name : "Buket Mawar", product_image : "https://placehold.co/500",  price : 150000, description:"1234", stock_qty:12, status:"available", popularity:999, rating : 500, rating_amount : 100 },
+    {product_id : "3", product_name : "Buket Ribuan", product_image : "https://placehold.co/500",  price : 200000,description:"1234", stock_qty:12, status:"available", popularity:999, rating : 500, rating_amount : 100 },
+    {product_id : "4", product_name : "Hamper Snack 1", product_image : "https://placehold.co/500",  price : 50000, description:"1234", stock_qty:12, status:"available", popularity:999, rating : 0, rating_amount : 0 },
+    {product_id : "5", product_name : "Hamper Gift 3", product_image : "https://placehold.co/500",  price : 10000000, description:"1234", stock_qty:12, status:"available", popularity:999, rating : 333, rating_amount : 100 },
+    {product_id : "6", product_name : "Bucket of Flower", product_image : "https://placehold.co/500", price : 23333, description:"1234", stock_qty:12, status:"available", popularity:999, rating : 426, rating_amount : 100 },
 ]
 
-export default function products(){
 
+export default function products(){
+    
+    useEffect(()=>{
+        fetch('http://localhost:8000/products')
+        .then((res)=>res.json())
+        .then((res)=>{
+            console.log(res.items)
+            setProducts(res.items)
+        })
+    },[])
     
     const searchParams = useSearchParams()
 
-    const [products, setProducts] = useState<Products[]>(fakeProducts)
+    const [products, setProducts] = useState<Products[]>([])
     const [searchBar, setSearchBar] = useState<string>("")
     const [searchText, setSearchText] = useState<string>(() => searchParams.get("search") ?? "")
     const [searchCategory, setSearchCategory] = useState<string>(() => searchParams.get("category") ?? "")
@@ -43,9 +56,45 @@ export default function products(){
 
     const options = [
         {id : 1,sort : "default", text : "Terbaru"}, 
-        {id : 2,sort : "popular", text : "Terpopuler"}, 
+        {id : 2,sort : "popularity", text : "Terpopuler"}, 
         {id : 3,sort : "price",text : "Termurah"}
     ]
+
+    useEffect(()=>{
+        var param = 'products?'
+        switch (searchCategory){
+            case "bunga":
+                param = param + "&category=0"
+                break
+            case "uang":
+                param = param + "&category=1"
+                break
+            case "hamper":
+                param = param + "&category=2"
+                break
+            default:
+                break
+        }
+        
+        switch (searchOrder){
+            case "popularity":
+                param = param + "&sort=1"
+                break
+            case "price":
+                param = param + "&sort=2"
+                break
+            default:
+                break
+        }
+
+        fetch(`http://localhost:8000/${param}`)
+        .then((res)=>res.json())
+        .then((res)=>{
+            console.log(res.items)
+            setProducts(res.items)
+        })
+    },[searchCategory, searchOrder])
+
 
     function handleSearch(){
         // searchParams.set("search", searchBar)
@@ -71,7 +120,7 @@ export default function products(){
 
     function togglePromo(){
         setSearchPromo(!searchPromo)
-    }
+    }    
 
     return(
         <div>
@@ -147,18 +196,19 @@ export default function products(){
                     </div>
                 </div>
 
-                <div className="">
+                <div className="min-h-30">
                     <div className="col-span-4 px-8 grid grid-cols-5 gap-5">
                         {/* Item Card */}
-                        {products.map((items)=>(
-                            <a href="#" key={items.id} className="col flex flex-col rounded-2xl bg-white transition hover:scale-102 overflow-hidden">
-                                <img className="w-full" src={items.image} />
+                        {
+                            products.map((items, i)=>(
+                            <a href={"/product?id=" + items.product_id} key={i} className="col flex flex-col rounded-2xl bg-white transition hover:scale-102 overflow-hidden">
+                                <img className="w-full" src={items.product_image ?? "https://placehold.co/650x400"} />
                                 <div className="mx-5 my-5 flex flex-col">
-                                    <h2 className="font-body font-semibold text-black">{items.name}</h2>
+                                    <h2 className="font-body font-semibold text-black">{items.product_name}</h2>
                                     <h2 className="mb-1 font-body font-bold text-md text-primary-700">{numToRupiah(items.price)}</h2>
                                     <span className="text-yellow-500 flex items-center">
                                         <FontAwesomeIcon icon={faStar} />
-                                        <p className="pl-1 font-semibold">{getRating(items.rating, items.rating_amount)}</p>
+                                        <p className="pl-1 font-semibold">{items.rating}</p>
                                     </span>
                                 </div>
                             </a>
