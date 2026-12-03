@@ -32,6 +32,12 @@ class OrderStatus(BaseModel):
     status: str
 
 
+@router.get("/admin/products")
+def all_products(user=Depends(get_admin)):
+    # admin sees every product, hidden ones too
+    return admin_db.table("products").select("*").order("popularity", desc=True).execute().data
+
+
 @router.post("/products")
 def add_product(body: ProductIn, user=Depends(get_admin)):
     # admin adds a new product
