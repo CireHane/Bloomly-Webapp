@@ -1,3 +1,5 @@
+from typing import Literal
+
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
@@ -11,6 +13,8 @@ ORDER_STATUSES = ["pending", "packaging", "shipped", "delivery", "arrival", "can
 class ProductIn(BaseModel):
     product_name: str
     price: float
+    # 0 bunga, 1 uang, 2 hamper
+    category: Literal[0, 1, 2]
     product_image: str | None = None
     description: str | None = None
     stock_qty: int = 0
@@ -21,6 +25,7 @@ class ProductIn(BaseModel):
 class ProductEdit(BaseModel):
     product_name: str | None = None
     price: float | None = None
+    category: Literal[0, 1, 2] | None = None
     product_image: str | None = None
     description: str | None = None
     stock_qty: int | None = None
