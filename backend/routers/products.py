@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
 from supadb import db
 
 router = APIRouter()
@@ -10,7 +10,7 @@ CATEGORIES = {"bunga": 0, "uang": 1, "hamper": 2}
 @router.get("/products")
 def list_products(search: str = "", limit : int = -1, category: int = -1, sort: int = -1):
     # all products, best selling first, or search by name
-    query = db.table("products").neq("status", "unavailable").select("*")
+    query = db.table("products").select("*")
 
     if search:
         query = query.ilike("product_name", f"%{search}%")

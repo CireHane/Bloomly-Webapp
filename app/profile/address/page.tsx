@@ -2,12 +2,34 @@
 
 import Footer from "@/components/footer";
 import NavigationBar from "@/components/navigationBar";
-import { useState } from "react";
+import { getProfile } from "@/lib/auth";
+import { updateProfile } from "@/lib/profile";
+import { useEffect, useState } from "react";
 
+
+interface Profile{
+    user_id: String;
+    email: String;
+    username: String;
+    phone: String;
+    address: String;
+    role: String;
+}
 
 export default function address(){
-    const fakeAddress = "Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum molestiae libero sunt eius, ad eaque. Atque iusto molestias obcaecati blanditiis."
-    const [addresses, setAddresses] = useState(fakeAddress)
+    // const fakeAddress = "Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum molestiae libero sunt eius, ad eaque. Atque iusto molestias obcaecati blanditiis."
+    const [addresses, setAddresses] = useState<string>("")
+
+    const [profile, setProfile] = useState<Profile>();
+    
+        useEffect(()=>{
+            getProfile()
+                .then(it => {
+                    setProfile(it)
+                    setAddresses(it.address)
+                })
+        },[])
+
     return(
         <div>
             <NavigationBar />
@@ -36,7 +58,9 @@ export default function address(){
                                     onChange={(e)=>{setAddresses(e.target.value)}} />
                             </div>
                         </div>
-                        <button className="px-3 py-2 w-full font-body font-medium text-md text-center rounded-3xl bg-primary-400 text-black transition-colors hover:bg-primary-700 hover:text-tertiary-100">
+                        <button 
+                            className="px-3 py-2 w-full font-body font-medium text-md text-center rounded-3xl bg-primary-400 text-black transition-colors hover:bg-primary-700 hover:text-tertiary-100" 
+                            onClick={()=>updateProfile("","",addresses)}>
                             Ubah
                         </button>
                     </div>
