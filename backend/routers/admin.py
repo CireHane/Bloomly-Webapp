@@ -43,6 +43,41 @@ def all_products(user=Depends(get_admin)):
     return admin_db.table("products").select("*").order("popularity", desc=True).execute().data
 
 
+@router.get("/admin/stats")
+def stats(user=Depends(get_admin)):
+    # numbers for the admin statistic page, worked out from orders, payments and products
+    orders = admin_db.table("orders").select("products, order_status").execute().data
+    payments = admin_db.table("payments").select("payment_amount").eq("payment_status", "paid").execute().data
+    products = admin_db.table("products").select("product_id, product_name, stock_qty, status").execute().data
+
+    # how many orders are in each status
+    per_status = {s: 0 for s in ORDER_STATUSES}
+    for o in orders:
+        per_status[o["order_status"]] = per_status.get(o["order_status"], 0) + 1
+
+    # how many of each product were sold, cancelled orders do not count
+    sold = {}
+    for o in orders:
+        if o["order_status"] == "cancelled":
+            continue
+        for item in o["products"] or []:
+            sold[item["product_id"]] = sold.get(item["product_id"], 0) + item["qty"]
+
+    names = {p["product_id"]: p["product_name"] for p in products}
+    best = sorted(sold.items(), key=lambda x: x[1], reverse=True)[:5]
+
+    return {
+        "total_orders": len(orders),
+        "total_revenue": sum(p["payment_amount"] for p in payments),
+        "orders_per_status": per_status,
+        "best_sellers": [
+            {"product_id": pid, "product_name": names.get(pid, "Deleted product"), "sold": qty}
+            for pid, qty in best
+        ],
+        "low_stock": [p for p in products if p["stock_qty"] <= 5],
+    }
+
+
 @router.post("/products")
 def add_product(body: ProductIn, user=Depends(get_admin)):
     # admin adds a new product
