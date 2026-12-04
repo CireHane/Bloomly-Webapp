@@ -7,6 +7,7 @@ import { faStar, faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import { Suspense, useEffect, useState } from "react";
 import { getRating, numToRupiah } from "@/lib/utils";
 import { useParams, useSearchParams } from "next/navigation";
+import Form from "next/form";
 
 
 interface Products{
@@ -34,14 +35,6 @@ const fakeProducts : Products[] = [
 
 export default function products(){
     
-    useEffect(()=>{
-        fetch('http://localhost:8000/products')
-        .then((res)=>res.json())
-        .then((res)=>{
-            console.log(res.items)
-            setProducts(res.items)
-        })
-    },[])
     
     const searchParams = useSearchParams()
 
@@ -53,7 +46,7 @@ export default function products(){
     const [isOpen, setIsOpen ] = useState(false);
     const [searchOrder, setSearchOrder] = useState(() => searchParams.get("order") ?? "default")
     const [buttonText, setButtonText] = useState("Urutan")
-
+    
     const options = [
         {id : 1,sort : "default", text : "Terbaru"}, 
         {id : 2,sort : "popularity", text : "Terpopuler"}, 
@@ -61,7 +54,25 @@ export default function products(){
     ]
 
     useEffect(()=>{
+        if(searchCategory!="" && searchOrder!="" && searchText!="" && searchPromo!=false)
+            return
+        else{
+            fetch('http://localhost:8000/products')
+            .then((res)=>res.json())
+            .then((res)=>{
+                console.log(res.items)
+                setProducts(res.items)
+            })
+        }
+    },[])
+
+    useEffect(()=>{
         var param = 'products?'
+
+        if(searchText!=""){
+            param = param + `&search=${searchText}`
+        }
+        
         switch (searchCategory){
             case "bunga":
                 param = param + "&category=0"
@@ -93,7 +104,9 @@ export default function products(){
             console.log(res.items)
             setProducts(res.items)
         })
-    },[searchCategory, searchOrder])
+    },[searchCategory, searchOrder, searchText])
+
+
 
 
     function handleSearch(){
@@ -134,14 +147,16 @@ export default function products(){
                             {searchText==""? ("Katalog Produk"):(`Searching: ${searchText}`)}
                         </h1>
                         <div className="w-1/3 bg-white rounded-full p-1 flex text-primary-600">
-                            <a className="p-1 mx-1 rounded-full hover:bg-black/10" onClick={handleSearch}>
-                                <FontAwesomeIcon icon={faMagnifyingGlass} />
-                            </a>
-                            <input 
-                                className="w-full focus:outline-none" placeholder="Cari buket mawar, hamper ulang tahun..." type="text" 
-                                value={searchBar}
-                                onChange={(e)=>{setSearchBar(e.target.value)}}
-                            />
+                            <Form action={handleSearch} className="flex w-full">
+                                <button type="submit" className="p-1 mx-1 rounded-full hover:bg-black/10">
+                                    <FontAwesomeIcon icon={faMagnifyingGlass} />
+                                </button>
+                                <input 
+                                    className="w-full focus:outline-none" placeholder="Cari buket mawar, hamper ulang tahun..." type="text" 
+                                    value={searchBar}
+                                    onChange={(e)=>{setSearchBar(e.target.value)}}
+                                    />
+                            </Form>
                         </div>
                     </div>
                 </div>
@@ -202,7 +217,7 @@ export default function products(){
                         {
                             products.map((items, i)=>(
                             <a href={"/product?id=" + items.product_id} key={i} className="col flex flex-col rounded-2xl bg-white transition hover:scale-102 overflow-hidden">
-                                <img className="w-full" src={items.product_image ?? "https://placehold.co/650x400"} />
+                                <img className="w-full" src={items.product_image ?? "https://placehold.co/500"} />
                                 <div className="mx-5 my-5 flex flex-col">
                                     <h2 className="font-body font-semibold text-black">{items.product_name}</h2>
                                     <h2 className="mb-1 font-body font-bold text-md text-primary-700">{numToRupiah(items.price)}</h2>

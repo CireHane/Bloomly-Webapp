@@ -15,8 +15,14 @@ export async function getProfile(){
                 'Authorization': `Bearer ${profile.value}`
             }
         }
-        const result = await fetch(`http://localhost:8000/profile`, httpOption).then(res => res.json())
-        return(result)
+        const respond = await fetch(`http://localhost:8000/profile`, httpOption)
+        if(!respond.ok)
+            redirect("/login")
+        else{
+            const result = await respond.json()
+            return(result)
+        }
+
     }
     
     // console.log(httpOption)

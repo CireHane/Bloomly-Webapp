@@ -7,6 +7,8 @@ import { faPhone, faLocationDot, faUserGear, faArrowRightFromBracket, faUserTie 
 import { useEffect, useState } from "react";
 import { getProfile, logoutUser } from "@/lib/auth";
 
+import Head from 'next/head'
+
 interface Profile{
     user_id: String;
     email: String;
@@ -15,6 +17,7 @@ interface Profile{
     address: String;
     role: String;
 }
+
 
 export default function profile(){
 
@@ -27,6 +30,9 @@ export default function profile(){
 
     return(
         <div>
+            <Head>
+                <meta property="og:title" content="Profile" key="title" />
+            </Head>
             <NavigationBar />
 
                 <main className="pt-25 px-20 w-full bg-linear-to-r from-tertiary/13 via-tertiary/11 to-tertiary/13">

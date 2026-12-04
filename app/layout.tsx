@@ -4,6 +4,7 @@ import "./globals.css";
 
 import { config } from '@fortawesome/fontawesome-svg-core';
 import '@fortawesome/fontawesome-svg-core/styles.css';
+import { StrictMode } from "react";
 
 config.autoAddCss = false;
 
@@ -35,11 +36,13 @@ export const instant = false
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
+    <StrictMode>
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${playfairDisplay.variable} ${plusJakartaSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
+    </StrictMode>
   );
 }

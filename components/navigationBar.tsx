@@ -1,3 +1,5 @@
+"use client"
+
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faMagnifyingGlass, faClockRotateLeft, faCartShopping, faUser } from '@fortawesome/free-solid-svg-icons'
 import { useState } from 'react'

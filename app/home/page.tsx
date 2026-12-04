@@ -4,27 +4,41 @@ import NavigationBar from "@/components/navigationBar"
 import Footer from "@/components/footer"
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faTruck, faChevronRight, faCartArrowDown, faSeedling, faEnvelope, faCertificate } from '@fortawesome/free-solid-svg-icons'
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { numToRupiah } from "@/lib/utils"
 
 interface Products{
-    id : number;
-    name : string;
-    image : string;
-    desc : string;
+    product_id : String;
+    product_name : string;
+    product_image : string;
     price : number;
+    description : string;
+    stock_qty : number;
+    status : string;
+    popularity : number;
+    rating : number;
+    rating_amount : number;
 }
 
-const fakeProducts : Products[] = [
-    {id : 1, name : "Buket Mawar", image : "https://placehold.co/500", desc : "Buket Mawar Merah Biru...", price : 150000},
-    {id : 2, name : "Buket Ribuan", image : "https://placehold.co/500", desc : "Buket Uang berisi...", price : 200000},
-    {id : 3, name : "Hamper Snack 1", image : "https://placehold.co/500", desc : "Hamper Snack manisan", price : 50000},
-    {id : 4, name : "Hamper Gift 3", image : "https://placehold.co/500", desc : "Lorem Ipsum ...", price : 10000000},
-]
+// const fakeProducts : Products[] = [
+//     {id : 1, name : "Buket Mawar", image : "https://placehold.co/500", desc : "Buket Mawar Merah Biru...", price : 150000},
+//     {id : 2, name : "Buket Ribuan", image : "https://placehold.co/500", desc : "Buket Uang berisi...", price : 200000},
+//     {id : 3, name : "Hamper Snack 1", image : "https://placehold.co/500", desc : "Hamper Snack manisan", price : 50000},
+//     {id : 4, name : "Hamper Gift 3", image : "https://placehold.co/500", desc : "Lorem Ipsum ...", price : 10000000},
+// ]
 
 export default function home(){
+    
+    useEffect(()=>{
+        fetch('http://localhost:8000/products?limit=4&sort=1')
+        .then((res)=>res.json())
+        .then((res)=>{
+            console.log(res.items)
+            setPopularProducts(res.items)
+        })
+    },[])
 
-    const [popularProducts, setPopularProducts] = useState<Products[]>(fakeProducts)
+    const [popularProducts, setPopularProducts] = useState<Products[]>([])
 
     return(
         <div className="text-body">
@@ -113,20 +127,20 @@ export default function home(){
                             <p className="font-body text-xs tracking-wider text-primary-900/80">PALING BANYAK DIPESAN</p>
                             <h1 className="font-headline text-2xl font-semibold">Produk Terlaris</h1>
                         </div>
-                        <a href="#" className="font-body font-medium text-sm tracking-wider text-primary-800/80 transition hover:text-primary-950 hover:scale-105">Lihat Semua &#10132;</a>
+                        <a href="/products?order=popularity" className="font-body font-medium text-sm tracking-wider text-primary-800/80 transition hover:text-primary-950 hover:scale-105">Lihat Semua &#10132;</a>
                     </div>
 
                     <div className="grid grid-cols-0 md:grid-cols-2 lg:grid-cols-4 gap-5">
                         
-                        { popularProducts.map((item) => (
-                            <div key={item.id} className="col flex flex-col rounded-2xl bg-white">
-                                <img className="w-full rounded-t-2xl" src={item.image}></img>
+                        { popularProducts.map((item, i) => (
+                            <div key={i} className="col flex flex-col rounded-2xl bg-white">
+                                <img className="w-full rounded-t-2xl" src={item.product_image ?? "https://placehold.co/500"}></img>
                                 
                                 <div className="mx-5 my-5 flex flex-col">
-                                    <p className="font-body text-sm text-primary-950/80">{item.desc}</p>
-                                    <h2 className="font-body font-semibold text-black">{item.name}</h2>
+                                    <p className="font-body text-sm text-primary-950/80">{item.description}</p>
+                                    <h2 className="font-body font-semibold text-black">{item.product_name}</h2>
                                     <h2 className="mb-3 font-body font-semibold text-md text-primary-700">{numToRupiah(item.price)}</h2>
-                                    <a href="#" className="w-full p-2 font-body font-semibold text-sm text-center rounded-full text-primary-700 bg-tertiary/20 transition hover:text-primary-900 hover:bg-tertiary/50">
+                                    <a href={`/product?id=${item.product_id}`} className="w-full p-2 font-body font-semibold text-sm text-center rounded-full text-primary-700 bg-tertiary/20 transition hover:text-primary-900 hover:bg-tertiary/50">
                                         <span className="mr-1"><FontAwesomeIcon icon={faCartArrowDown} /></span>
                                         <span>Pesan</span>
                                     </a>
